@@ -1,7 +1,7 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -Iinclude
-TARGET = Netscope
-SRC = src/main.c src/analyzer.c
+TARGET = netscope
+SRC = src/main.c src/analyzer.c src/menu.c
 
 all:
 	$(CC) $(CFLAGS) $(SRC) -o $(TARGET)
