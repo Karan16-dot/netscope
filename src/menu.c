@@ -4,6 +4,7 @@
 #include <stdio.h>
 
 #include "menu.h"
+#include "logger.h"
 
 void display_menu(void)
 {
@@ -41,7 +42,7 @@ void process_menu(void)
         switch (choice)
         {
             case 1:
-                printf("\n[INFO] Loading packet file...\n");
+                log_info(" Loading packet file...");
                 break;
 
             case 2:
@@ -49,7 +50,7 @@ void process_menu(void)
                 break;
 
             case 3:
-                printf("\n[INFO] Displaying statistics...\n");
+                log_info(" Displaying statistics...");
                 break;
 
             case 4:
@@ -76,7 +77,7 @@ void process_menu(void)
                 return;
 
             default:
-                printf("\nInvalid choice! Please select a valid option.\n");
+                log_warning("\nInvalid choice! Please select a valid option.\n");
         }
     }
 }
