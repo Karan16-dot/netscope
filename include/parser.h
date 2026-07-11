@@ -3,6 +3,6 @@
 
 #include <stdint.h>
 
-void parser_ethernet_frame(const uint8_t *buffer);
+void parse_packet(const uint8_t *buffer);
 
 #endif

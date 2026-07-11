@@ -1,18 +1,62 @@
 #ifndef PACKET_H
 #define PACKET_H
 
+#include "packet.h"
 
 #include <stdint.h>
 
 #define MAC_ADDRESS_LENGTH 6
 
 typedef struct{
-  uint8_t destination_mac[MAC_ADRESS_LENGTH];
-  uint8_t source_mac[MAC_ADRESS_LENGTH];
+  uint8_t destination_mac[MAC_ADDRESS_LENGTH];
+  uint8_t source_mac[MAC_ADDRESS_LENGTH];
   uint16_t ethertype;
 
 } EthernetHeader;
 
 
+typedef struct 
+{
+
+uint8_t version_ih1;
+
+uint8_t type_of_service;
+
+uint16_t total_length;
+
+uint16_t identification;
+
+uint16_t flags_fragment_offset;
+
+uint8_t ttl;
+
+uint8_t protocol;
+
+uint16_t header_checksum;
+
+uint32_t source_ip;
+
+uint32_t destination_ip;
+
+} IPv4Header;
+
+typedef struct
+{
+
+uint16_t source_port;
+uint16_t destination_port;
+
+uint32_t sequence_number;
+
+uint32_t acknowledgement_number;
+
+uint16_t data_offset_flags;
+
+uint16_t window_size;
+
+uint16_t checksum;
+
+uint16_t urgent_pointer;
+}TCPHeader;
 
 #endif
