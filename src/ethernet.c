@@ -6,7 +6,7 @@
 #include "ipv4.h"
 #include "logger.h"
 
-void parse_ethernet_frame(const uint8_t *buffer)
+void parse_ethernet_frame(const uint8_t *buffer,ParserContext *context)
 {
     const EthernetHeader *eth = (const EthernetHeader *)buffer;
 
@@ -48,7 +48,7 @@ void parse_ethernet_frame(const uint8_t *buffer)
     {
         case 0x0800:
             log_info("IPv4 packet detected.");
-            parse_ipv4_packet(buffer + sizeof(EthernetHeader));
+            parse_ipv4_packet(buffer + sizeof(EthernetHeader),context);
             break;
 
         case 0x0806:

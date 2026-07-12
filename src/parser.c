@@ -6,7 +6,8 @@
 #include "parser.h"
 #include "ethernet.h"
 
-void parse_packet(const uint8_t *buffer)
+void parse_packet(const uint8_t *buffer,
+                  ParserContext *context)
 {
-    parse_ethernet_frame(buffer);
+    parse_ethernet_frame(buffer, context);
 }

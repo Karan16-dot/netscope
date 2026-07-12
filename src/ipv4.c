@@ -25,7 +25,7 @@ static const char *get_protocol_name(uint8_t protocol)
     }
 }
 
-void parse_ipv4_packet(const uint8_t *buffer)
+void parse_ipv4_packet(const uint8_t *buffer,ParserContext *context)
 {
     const IPv4Header *ip = (const IPv4Header *)buffer;
 

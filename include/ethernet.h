@@ -3,6 +3,8 @@
 
 #include <stdint.h>
 
-void parse_ethernet_frame(const uint8_t *buffer);
+#include "parser_context.h"
 
+void parse_ethernet_frame(const uint8_t *buffer,
+                          ParserContext *context);
 #endif
