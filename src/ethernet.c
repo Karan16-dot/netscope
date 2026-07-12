@@ -52,7 +52,7 @@ void parse_ethernet_frame(const uint8_t *buffer,ParserContext *context)
             break;
 
         case 0x0806:
-            log_info("ARP packet detected. Parser not implemented yet.");
+            parse_arp_packet("ARP packet detected. Parser not implemented yet.");
             break;
 
         case 0x86DD:

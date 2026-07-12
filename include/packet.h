@@ -12,7 +12,27 @@ typedef struct
     uint16_t ethertype;
 
 } EthernetHeader;
+typedef struct
+{
+    uint16_t hardware_type;
 
+    uint16_t protocol_type;
+
+    uint8_t hardware_size;
+
+    uint8_t protocol_size;
+
+    uint16_t opcode;
+
+    uint8_t sender_mac[6];
+
+    uint32_t sender_ip;
+
+    uint8_t target_mac[6];
+
+    uint32_t target_ip;
+
+} ARPHeader;
 typedef struct
 {
     uint8_t type;
