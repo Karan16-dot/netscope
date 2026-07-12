@@ -6,8 +6,13 @@
 #include "ipv4.h"
 #include "logger.h"
 
+#include "statistics.h"
+
 void parse_ethernet_frame(const uint8_t *buffer)
 {
+
+    statistics_increment(PACKET_TOTAL);
+   statistics_increment(PACKET_ETHERNET);
     const EthernetHeader *eth = (const EthernetHeader *)buffer;
 
     uint16_t ether_type = ntohs(eth->ethertype);

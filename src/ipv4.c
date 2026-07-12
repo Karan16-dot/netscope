@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <arpa/inet.h>
 
+#include "statistics.h"
 #include "packet.h"
 #include "ipv4.h"
 #include "tcp.h"
@@ -27,6 +28,7 @@ static const char *get_protocol_name(uint8_t protocol)
 
 void parse_ipv4_packet(const uint8_t *buffer)
 {
+   statistics_increment(PACKET_IPV4);
     const IPv4Header *ip = (const IPv4Header *)buffer;
 
     uint8_t version = ip->version_ihl >> 4;
