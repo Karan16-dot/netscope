@@ -3,6 +3,7 @@
 
 #include "capture.h"
 #include "parser.h"
+#include "logger.h"
 
 void read_pcap_file(const char *filename)
 {
@@ -10,7 +11,7 @@ void read_pcap_file(const char *filename)
 
     if (file == NULL)
     {
-        printf("Unable to open %s\n", filename);
+        log_error("Unable to open capture file.");
         return;
     }
 
@@ -21,20 +22,31 @@ void read_pcap_file(const char *filename)
               1,
               file) != 1)
     {
-        printf("Invalid PCAP file.\n");
+        log_error("Invalid PCAP file.");
+
         fclose(file);
+
         return;
     }
 
     printf("\n========== PCAP FILE ==========\n");
-    printf("Version : %u.%u\n",
+
+    printf("Magic Number : 0x%X\n",
+           global_header.magic_number);
+
+    printf("Version      : %u.%u\n",
            global_header.version_major,
            global_header.version_minor);
 
-    printf("Snaplen : %u\n",
+    printf("Snap Length  : %u\n",
            global_header.snaplen);
 
-    printf("\nReading packets...\n");
+    printf("Link Type    : %u\n",
+           global_header.network);
+
+    printf("----------------------------------------\n");
+
+    int packet_number = 1;
 
     while (1)
     {
@@ -49,11 +61,12 @@ void read_pcap_file(const char *filename)
         }
 
         uint8_t *packet =
-            malloc(packet_header.included_length);
+            (uint8_t *)malloc(packet_header.included_length);
 
         if (packet == NULL)
         {
-            printf("Memory allocation failed.\n");
+            log_error("Memory allocation failed.");
+
             break;
         }
 
@@ -63,12 +76,15 @@ void read_pcap_file(const char *filename)
                   file) != 1)
         {
             free(packet);
+
             break;
         }
 
-        printf("\n---------------------------------\n");
-        printf("Packet Length : %u bytes\n",
+        printf("\n========================================\n");
+        printf("Packet #%d\n", packet_number++);
+        printf("Captured Length : %u bytes\n",
                packet_header.included_length);
+        printf("========================================\n");
 
         parse_packet(packet);
 
@@ -76,4 +92,6 @@ void read_pcap_file(const char *filename)
     }
 
     fclose(file);
+
+    log_info("Finished reading capture file.");
 }
