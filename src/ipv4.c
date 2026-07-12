@@ -12,16 +12,19 @@ static const char *get_protocol_name(uint8_t protocol)
     switch (protocol)
     {
         case 1:
-            return "ICMP";
+            parse_tcp_segment(buffer+ihl*4);
+            break;
 
         case 6:
-            return "TCP";
+            parse_udp_datagram(buffer+ihl*4);
+            break;
 
         case 17:
-            return "UDP";
+            parse_udp_datagram(buffer + ihl*4);
+            break;
 
-        default:
-            return "UNKNOWN";
+        default: printf("unsupported 
+            protocol.\n"); break;
     }
 }
 

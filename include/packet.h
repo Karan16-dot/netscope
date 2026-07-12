@@ -15,6 +15,26 @@ typedef struct
 
 typedef struct
 {
+    uint8_t type;
+
+    uint8_t code;
+
+    uint16_t checksum;
+
+} ICMPHeader;
+typedef struct
+{
+    uint16_t source_port;
+
+    uint16_t destination_port;
+
+    uint16_t length;
+
+    uint16_t checksum;
+
+} UDPHeader;
+typedef struct
+{
     uint8_t version_ihl;
     uint8_t type_of_service;
 
