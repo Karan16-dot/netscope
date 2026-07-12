@@ -6,12 +6,11 @@
 #include "ipv4.h"
 #include "logger.h"
 
-
-
-
 void parse_ethernet_frame(const uint8_t *buffer)
 {
     const EthernetHeader *eth = (const EthernetHeader *)buffer;
+
+    uint16_t ether_type = ntohs(eth->ethertype);
 
     printf("\n========== Ethernet Header ==========\n");
 
@@ -22,7 +21,9 @@ void parse_ethernet_frame(const uint8_t *buffer)
         printf("%02X", eth->destination_mac[i]);
 
         if (i < MAC_ADDRESS_LENGTH - 1)
+        {
             printf(":");
+        }
     }
 
     printf("\n");
@@ -34,16 +35,32 @@ void parse_ethernet_frame(const uint8_t *buffer)
         printf("%02X", eth->source_mac[i]);
 
         if (i < MAC_ADDRESS_LENGTH - 1)
+        {
             printf(":");
+        }
     }
 
     printf("\n");
 
-    printf("EtherType       : 0x%04X\n", ntohs(eth->ethertype));
+    printf("EtherType       : 0x%04X\n", ether_type);
 
+    switch (ether_type)
+    {
+        case 0x0800:
+            log_info("IPv4 packet detected.");
+            parse_ipv4_packet(buffer + sizeof(EthernetHeader));
+            break;
 
-   if(ntohs(eth->ethertype)==0x0800)
-{
-parse_ipv4_packet(buffer + sizeof(EthernetHeader));
+        case 0x0806:
+            log_info("ARP packet detected. Parser not implemented yet.");
+            break;
 
+        case 0x86DD:
+            log_info("IPv6 packet detected. Parser not implemented yet.");
+            break;
+
+        default:
+            log_warning("Unknown EtherType.");
+            break;
+    }
 }
